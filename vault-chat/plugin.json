@@ -1,0 +1,52 @@
+{
+  "id": "vault-chat",
+  "name": "Vault Chat",
+  "runtime": "glyphary-wasm-host@1",
+  "version": "0.4.3",
+  "description": "Chat with Claude Code or Codex about your notes, on your own subscription.",
+  "module": "plugin.wasm",
+  "timeoutMs": 2000,
+  "permissions": ["selection:read", "vault:read", "vault:write", "store", "network:api.openai.com"],
+  "events": ["chat", "reply"],
+  "programs": [
+    { "id": "claude", "title": "Claude Code", "command": "claude", "protocol": "claude" },
+    { "id": "codex", "title": "Codex", "command": "codex", "protocol": "codex" }
+  ],
+  "panels": [
+    {
+      "id": "chat",
+      "title": "Chat",
+      "type": "chat",
+      "icon": "M4 5h16v11H9l-5 4z",
+      "modes": [
+        { "id": "chat", "title": "Chat" },
+        { "id": "qa", "title": "Vault QA" }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "prompt",
+      "title": "Run a Prompt Note",
+      "description": "Pick a note from the prompts folder and send it to the chat."
+    },
+    {
+      "id": "index",
+      "title": "Index Vault for Vault QA",
+      "description": "Send new and changed notes to the embedding service, so Vault QA can search by meaning."
+    }
+  ],
+  "menus": [
+    { "id": "ask", "title": "Ask About Selection...", "target": "editor" },
+    { "id": "prompt", "title": "Run a Prompt Note...", "target": "editor" }
+  ],
+  "settings": [
+    { "id": "context", "title": "Tell the agent which note is open", "type": "switch", "default": "true" },
+    { "id": "save", "title": "Save each chat as a note", "type": "switch", "default": "true" },
+    { "id": "folder", "title": "Folder for saved chats", "type": "text", "default": "Chats" },
+    { "id": "prompts", "title": "Folder for prompt notes", "type": "text", "default": "Prompts" },
+    { "id": "embedding_model", "title": "Embedding model", "type": "text", "default": "text-embedding-3-small" },
+    { "id": "embedding_key", "title": "Embedding API key (none: Vault QA searches by keywords only)", "type": "secret" },
+    { "id": "embedding_url", "title": "Embedding endpoint", "type": "text", "default": "https://api.openai.com/v1/embeddings" }
+  ]
+}

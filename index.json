@@ -1,0 +1,99 @@
+{
+  "plugins": [
+    {
+      "id": "backlinks",
+      "name": "Backlinks",
+      "description": "Lists the notes that link to the open note.",
+      "author": "Glyphary",
+      "version": "0.1.0",
+      "permissions": [
+        "vault:read",
+        "selection:write"
+      ],
+      "path": "backlinks",
+      "files": [
+        {
+          "path": "plugin.json",
+          "sha256": "4f181c35a718915d6b0b71c67c06ae9238c179c20a2ee62c39b7f6de0689a5f0"
+        },
+        {
+          "path": "plugin.wasm",
+          "sha256": "5b73ec9920a5920686adeb834989d3974fd739ec263d7a87ff3618a02de3b794"
+        }
+      ]
+    },
+    {
+      "id": "tag-rename",
+      "name": "Tag Rename",
+      "description": "Renames a tag and its sub-tags in every note of the vault.",
+      "author": "Glyphary",
+      "version": "0.1.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "document:read",
+        "document:write"
+      ],
+      "path": "tag-rename",
+      "files": [
+        {
+          "path": "plugin.json",
+          "sha256": "1a38e6efabf32dd7731c5e48cc7f2d2587d3513c9e6a53e26cd492d3232c0e4c"
+        },
+        {
+          "path": "plugin.wasm",
+          "sha256": "d95edca35b0e90578716dcfa72743b2dbe12b6f7cbe4864514414bae73a8e8fe"
+        }
+      ]
+    },
+    {
+      "id": "ticktick",
+      "name": "TickTick Tasks",
+      "description": "Keeps a note with your open TickTick tasks.",
+      "author": "Glyphary",
+      "version": "0.1.0",
+      "permissions": [
+        "vault:write",
+        "store",
+        "network:api.ticktick.com",
+        "network:ticktick.com"
+      ],
+      "path": "ticktick",
+      "files": [
+        {
+          "path": "plugin.json",
+          "sha256": "eecdf54f41f2edccabe70bd5ac0a91cfadedc4febb5de28f9979ed24ae880ceb"
+        },
+        {
+          "path": "plugin.wasm",
+          "sha256": "e54c53065da0cd1def46fb28762b50698793327520ee433094c9844b066675bc"
+        }
+      ]
+    },
+    {
+      "id": "vault-chat",
+      "name": "Vault Chat",
+      "description": "Chat with Claude Code or Codex about your notes, on your own subscription.",
+      "author": "Glyphary",
+      "version": "0.4.3",
+      "permissions": [
+        "selection:read",
+        "vault:read",
+        "vault:write",
+        "store",
+        "network:api.openai.com"
+      ],
+      "path": "vault-chat",
+      "files": [
+        {
+          "path": "plugin.json",
+          "sha256": "46490b6acbfb5d8b315238c132fb92dffc2ba7f59b6b1237b0928ef09676e379"
+        },
+        {
+          "path": "plugin.wasm",
+          "sha256": "d991657e59bd10a702d0a2e262b53a5013747f8f859313ac737c37f8d68f43f3"
+        }
+      ]
+    }
+  ]
+}

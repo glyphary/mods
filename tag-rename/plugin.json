@@ -1,0 +1,18 @@
+{
+  "id": "tag-rename",
+  "name": "Tag Rename",
+  "runtime": "glyphary-wasm-host@1",
+  "version": "0.1.0",
+  "description": "Renames a tag and its sub-tags in every note of the vault.",
+  "module": "plugin.wasm",
+  "timeoutMs": 2000,
+  "permissions": ["vault:read", "vault:write", "document:read", "document:write"],
+  "menus": [{ "id": "rename", "title": "Rename Tag...", "target": "tag" }],
+  "commands": [
+    {
+      "id": "rename",
+      "title": "Rename a Tag",
+      "description": "Pick a tag and rename it in every note."
+    }
+  ]
+}

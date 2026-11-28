@@ -1,0 +1,41 @@
+{
+  "id": "ticktick",
+  "name": "TickTick Tasks",
+  "runtime": "glyphary-wasm-host@1",
+  "version": "0.1.0",
+  "description": "Keeps a note with your open TickTick tasks.",
+  "module": "plugin.wasm",
+  "timeoutMs": 1000,
+  "permissions": ["vault:write", "store", "network:api.ticktick.com", "network:ticktick.com"],
+  "events": ["startup", "interval"],
+  "intervalMinutes": 15,
+  "panels": [
+    {
+      "id": "tasks",
+      "title": "TickTick",
+      "icon": "M4 12l5 5L20 6"
+    }
+  ],
+  "settings": [
+    { "id": "note", "title": "Note to keep the tasks in", "default": "TickTick.md" },
+    { "id": "token", "title": "API token (or sign in below)", "type": "secret" },
+    { "id": "client_id", "title": "OAuth client id" },
+    { "id": "client_secret", "title": "OAuth client secret", "type": "secret" }
+  ],
+  "oauth": {
+    "authorizeUrl": "https://ticktick.com/oauth/authorize",
+    "tokenUrl": "https://ticktick.com/oauth/token",
+    "scope": "tasks:read",
+    "clientId": "client_id",
+    "clientSecret": "client_secret",
+    "token": "token",
+    "redirectPort": 8765
+  },
+  "commands": [
+    {
+      "id": "sync",
+      "title": "Sync TickTick Tasks",
+      "description": "Fetch open tasks from TickTick now."
+    }
+  ]
+}
